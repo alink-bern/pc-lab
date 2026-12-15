@@ -245,3 +245,66 @@ export const advancedTopics = [
     color: "black",
   },
 ];
+
+export const configuratorOptions = {
+  cpu: [
+    { id: "ryzen-5-7600", name: "AMD Ryzen 5 7600", socket: "AM5", tdp: 65, cores: 6 },
+    { id: "ryzen-7-7800x3d", name: "AMD Ryzen 7 7800X3D", socket: "AM5", tdp: 120, cores: 8 },
+    { id: "i5-13600kf", name: "Intel Core i5-13600KF", socket: "LGA1700", tdp: 181, cores: 14 },
+    { id: "i7-13700k", name: "Intel Core i7-13700K", socket: "LGA1700", tdp: 253, cores: 16 },
+  ],
+  board: [
+    { id: "b650", name: "ASUS B650", socket: "AM5", ram: "DDR5", formFactor: "ATX" },
+    { id: "x670e", name: "Gigabyte X670E", socket: "AM5", ram: "DDR5", formFactor: "ATX" },
+    { id: "z790", name: "MSI Z790", socket: "LGA1700", ram: "DDR5", formFactor: "ATX" },
+    { id: "b660", name: "ASRock B660", socket: "LGA1700", ram: "DDR4", formFactor: "Micro-ATX" },
+  ],
+  ram: [
+    { id: "ddr4-16", name: "16 GB DDR4", ram: "DDR4", size: 16 },
+    { id: "ddr5-16", name: "16 GB DDR5", ram: "DDR5", size: 16 },
+    { id: "ddr5-32", name: "32 GB DDR5", ram: "DDR5", size: 32 },
+    { id: "ddr5-64", name: "64 GB DDR5", ram: "DDR5", size: 64 },
+  ],
+  gpu: [
+    { id: "rtx-4060", name: "NVIDIA RTX 4060", tdp: 115, length: 250, power: "1x 8-Pin", tier: 1 },
+    { id: "rx-7800xt", name: "AMD Radeon RX 7800 XT", tdp: 263, length: 267, power: "2x 8-Pin", tier: 2 },
+    { id: "rtx-4070s", name: "NVIDIA RTX 4070 SUPER", tdp: 220, length: 240, power: "1x 16-Pin", tier: 2 },
+    { id: "rtx-4080s", name: "NVIDIA RTX 4080 SUPER", tdp: 320, length: 316, power: "1x 16-Pin", tier: 3 },
+  ],
+  psu: [
+    { id: "psu-550", name: "550 W Netzteil", watts: 550, gpuCables: ["1x 8-Pin"] },
+    { id: "psu-750", name: "750 W Netzteil", watts: 750, gpuCables: ["2x 8-Pin"] },
+    {
+      id: "psu-850",
+      name: "850 W Netzteil",
+      watts: 850,
+      gpuCables: ["1x 16-Pin", "2x 8-Pin", "1x 8-Pin"],
+    },
+  ],
+  case: [
+    { id: "case-midi", name: "Kompakt-Gehäuse", gpuLimit: 280, formFactors: ["Micro-ATX"] },
+    { id: "case-mid", name: "ATX-Mittelgehäuse", gpuLimit: 330, formFactors: ["ATX", "Micro-ATX"] },
+    { id: "case-full", name: "Großes Tower-Gehäuse", gpuLimit: 400, formFactors: ["ATX", "Micro-ATX"] },
+  ],
+};
+
+export const configurationExercises = [
+  {
+    id: "office",
+    category: "Office",
+    title: "Übung 1 · PC für Schule & Alltag",
+    description: "Stelle einen zuverlässigen PC für Hausaufgaben, Videocalls und Office zusammen. Eine einfache Grafikkarte und 16 GB RAM reichen.",
+  },
+  {
+    id: "gaming",
+    category: "Gaming",
+    title: "Übung 2 · PC für aktuelle Spiele",
+    description: "Baue einen Gaming-PC mit mindestens 32 GB RAM und einer leistungsstarken Grafikkarte.",
+  },
+  {
+    id: "creative",
+    category: "Kreativ",
+    title: "Übung 3 · PC für Video & 3D",
+    description: "Wähle viel Arbeitsspeicher, eine starke CPU und eine leistungsfähige Grafikkarte für kreative Projekte.",
+  },
+];

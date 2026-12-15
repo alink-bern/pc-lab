@@ -4,6 +4,7 @@ import { BuilderPage } from "./pages/BuilderPage";
 import { HomePage } from "./pages/HomePage";
 import { QuizPage } from "./pages/QuizPage";
 import { TheoryPage } from "./pages/TheoryPage";
+import { ConfiguratorPage } from "./pages/ConfiguratorPage";
 import { advancedTopics, parts, questions } from "./data/pcData";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -139,6 +140,8 @@ function App() {
         onNext={nextQuestion}
         onRestart={restartQuiz}
       />
+    ) : active === "konfigurator" ? (
+      <ConfiguratorPage />
     ) : (
       <HomePage onNavigate={navigate} />
     );

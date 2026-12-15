@@ -1207,6 +1207,217 @@ h2 em {
 .quiz-result .next-button span {
   margin-left: 12px;
 }
+.exercise-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.exercise-card {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-height: 100px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.exercise-card:hover,
+.exercise-card.active {
+  border-color: var(--primary);
+}
+.exercise-card.active {
+  background: color-mix(in srgb, var(--primary) 7%, white);
+}
+.exercise-card.completed:not(.active) {
+  border-color: #77a88a;
+}
+.exercise-card span {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+.exercise-card .exercise-completion {
+  color: #477a58;
+}
+.exercise-card strong {
+  font-size: 14px;
+}
+.exercise-prompt {
+  margin-bottom: 18px;
+  padding: 22px;
+  border-left: 4px solid var(--primary);
+  background: var(--soft);
+}
+.exercise-prompt .eyebrow {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.exercise-prompt h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.exercise-prompt > p:last-child {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.configurator-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+.configurator-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.configurator-field {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.configurator-field > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.configurator-field select {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--text);
+  font: 800 12px var(--font-sans);
+  outline: none;
+}
+.configurator-field select:focus {
+  border-bottom-color: var(--primary);
+}
+.check-configuration-button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  border: 0;
+  border-radius: 3px;
+  padding: 14px 17px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.check-configuration-button span {
+  margin-left: 14px;
+  font-size: 16px;
+}
+.compatibility-result {
+  min-height: 260px;
+  padding: 22px;
+  border: 1px solid var(--line);
+}
+.compatibility-result.compatible {
+  border-color: #77a88a;
+  background: #f2f8f4;
+}
+.compatibility-result.incompatible {
+  border-color: #d48a9a;
+  background: #fff5f7;
+}
+.compatibility-result.unchecked {
+  background: var(--soft);
+}
+.compatibility-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.compatibility-status > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+}
+.compatible .compatibility-status > span {
+  background: #77a88a;
+}
+.compatibility-status p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.compatibility-status strong {
+  font-size: 14px;
+}
+.compatible-text {
+  margin: 18px 0 0;
+  color: #4c6755;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.compatibility-issues {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.compatibility-issue {
+  padding: 10px 11px;
+  border-left: 3px solid var(--pink);
+  background: rgba(255, 255, 255, 0.72);
+}
+.compatibility-issue strong {
+  font-size: 12px;
+}
+.compatibility-issue p {
+  margin: 4px 0 0;
+  color: #67454e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.compatibility-recommendations {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+.compatibility-recommendations > strong {
+  font-size: 14px;
+}
+.compatibility-recommendation {
+  padding: 10px 11px;
+  border-left: 3px solid var(--blue);
+  background: rgba(255, 255, 255, 0.72);
+}
+.compatibility-recommendation strong {
+  font-size: 12px;
+}
+.compatibility-recommendation p {
+  margin: 4px 0 0;
+  color: #3f4f69;
+  font-size: 12px;
+  line-height: 1.5;
+}
 .question-count {
   color: var(--muted);
   font-size: 9px;
@@ -1304,6 +1515,16 @@ footer {
   }
   .topbar nav {
     gap: 16px;
+  }
+  .exercise-list,
+  .configurator-layout {
+    grid-template-columns: 1fr;
+  }
+  .configurator-fields {
+    grid-template-columns: 1fr;
+  }
+  .check-configuration-button {
+    grid-column: auto;
   }
   .nav-link {
     font-size: 11px;

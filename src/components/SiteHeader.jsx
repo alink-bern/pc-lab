@@ -8,7 +8,7 @@ export function SiteHeader({ active, onNavigate }) {
         </span>
       </button>
       <nav aria-label="Hauptnavigation">
-        {["Theorie", "Bauen", "Quiz"].map((item) => (
+        {["Theorie", "Bauen", "Konfigurator", "Quiz"].map((item) => (
           <button
             key={item}
             className={
