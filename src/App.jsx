@@ -9,6 +9,8 @@ import { advancedTopics, parts, questions } from "./data/pcData";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 
+const quizDifficulties = ["Alle", "Basics", "Fortgeschritten"];
+
 function shuffleAnswers(question) {
   const options = question.options.map((text, index) => ({
     text,
@@ -30,8 +32,14 @@ function shuffleAnswers(question) {
   };
 }
 
-function createQuizRound() {
-  return questions.map(shuffleAnswers);
+function createQuizRound(difficulty) {
+  const selectedQuestions =
+    difficulty === "Alle"
+      ? questions
+      : questions.filter(
+          (question) => (question.level || "Basics") === difficulty,
+        );
+  return selectedQuestions.map(shuffleAnswers);
 }
 
 function App() {
@@ -41,11 +49,15 @@ function App() {
     { id: "board", slot: "board", correct: true },
   ]);
   const [selected, setSelected] = useState(null);
+  const [quizDifficulty, setQuizDifficulty] = useState("Alle");
   const [quizIndex, setQuizIndex] = useState(0);
-  const [quizQuestions, setQuizQuestions] = useState(createQuizRound);
+  const [quizQuestions, setQuizQuestions] = useState(() =>
+    createQuizRound("Alle"),
+  );
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(null);
   const [quizComplete, setQuizComplete] = useState(false);
+  const [wrongAnswers, setWrongAnswers] = useState([]);
   const [builderNotice, setBuilderNotice] = useState("");
   const [builderChecked, setBuilderChecked] = useState(false);
 
@@ -77,8 +89,13 @@ function App() {
   const startDrag = (event, id) => event.dataTransfer.setData("part", id);
   const answerQuestion = (option) => {
     if (answered !== null) return;
+    const question = quizQuestions[quizIndex];
     setAnswered(option);
-    if (option === quizQuestions[quizIndex].answer) setScore(score + 1);
+    if (option === question.answer) {
+      setScore((current) => current + 1);
+    } else {
+      setWrongAnswers((current) => [...current, { question, selectedOption: option }]);
+    }
   };
   const nextQuestion = () => {
     if (quizIndex === quizQuestions.length - 1) {
@@ -90,10 +107,30 @@ function App() {
   };
   const restartQuiz = () => {
     setQuizIndex(0);
-    setQuizQuestions(createQuizRound());
+    setQuizQuestions(createQuizRound(quizDifficulty));
     setScore(0);
     setAnswered(null);
     setQuizComplete(false);
+    setWrongAnswers([]);
+  };
+  const selectQuizDifficulty = (difficulty) => {
+    setQuizDifficulty(difficulty);
+    setQuizIndex(0);
+    setQuizQuestions(createQuizRound(difficulty));
+    setScore(0);
+    setAnswered(null);
+    setQuizComplete(false);
+    setWrongAnswers([]);
+  };
+  const repeatWrongQuestions = () => {
+    setQuizIndex(0);
+    setQuizQuestions(
+      wrongAnswers.map(({ question }) => shuffleAnswers(question)),
+    );
+    setScore(0);
+    setAnswered(null);
+    setQuizComplete(false);
+    setWrongAnswers([]);
   };
   const checkBuilder = () => {
     const isCorrect =
@@ -136,9 +173,14 @@ function App() {
         score={score}
         answered={answered}
         complete={quizComplete}
+        difficulty={quizDifficulty}
+        difficulties={quizDifficulties}
+        wrongAnswers={wrongAnswers}
         onAnswer={answerQuestion}
         onNext={nextQuestion}
         onRestart={restartQuiz}
+        onRepeatWrong={repeatWrongQuestions}
+        onSelectDifficulty={selectQuizDifficulty}
       />
     ) : active === "konfigurator" ? (
       <ConfiguratorPage />

@@ -63,21 +63,28 @@ export const parts = [
 
 export const questions = [
   {
+    id: "cpu-brain",
     question: "Welches Bauteil ist das „Gehirn“ des PCs?",
     options: ["Netzteil", "Prozessor", "SSD"],
     answer: 1,
+    explanation: "Die CPU verarbeitet Programmbefehle und steuert viele Rechenaufgaben.",
   },
   {
+    id: "storage-permanent",
     question: "Was speichert Dateien dauerhaft?",
     options: ["Arbeitsspeicher", "Grafikkarte", "SSD"],
     answer: 2,
+    explanation: "Eine SSD speichert Daten auch dann, wenn der PC ausgeschaltet ist.",
   },
   {
+    id: "gpu-role",
     question: "Wofür ist die Grafikkarte besonders wichtig?",
     options: ["Bilder und 3D", "Strom umwandeln", "Teile verbinden"],
     answer: 0,
+    explanation: "Die GPU berechnet Bilder und 3D-Szenen, die auf dem Bildschirm erscheinen.",
   },
   {
+    id: "board-role",
     question: "Welche Aufgabe hat das Mainboard?",
     options: [
       "Es verbindet die Bauteile",
@@ -85,8 +92,10 @@ export const questions = [
       "Es kühlt den PC",
     ],
     answer: 0,
+    explanation: "Das Mainboard verbindet Komponenten und ermöglicht den Datenaustausch zwischen ihnen.",
   },
   {
+    id: "ram-volatile",
     question:
       "Was passiert mit dem Inhalt des RAM, wenn der PC ausgeschaltet wird?",
     options: [
@@ -95,13 +104,17 @@ export const questions = [
       "Er bleibt immer erhalten",
     ],
     answer: 0,
+    explanation: "RAM ist flüchtiger Arbeitsspeicher. Ohne Strom verliert er seinen Inhalt.",
   },
   {
+    id: "power-supply",
     question: "Welches Bauteil liefert den Komponenten elektrische Energie?",
     options: ["Das Netzteil", "Das Mainboard", "Die Grafikkarte"],
     answer: 0,
+    explanation: "Das Netzteil wandelt den Strom aus der Steckdose um und versorgt die PC-Komponenten.",
   },
   {
+    id: "ssd-fast",
     question: "Warum ist eine SSD praktisch?",
     options: [
       "Sie speichert Daten dauerhaft",
@@ -109,13 +122,17 @@ export const questions = [
       "Sie ersetzt das Netzteil",
     ],
     answer: 0,
+    explanation: "Eine SSD hält Daten dauerhaft bereit und kann sie schnell laden.",
   },
   {
+    id: "cpu-location",
     question: "Wo wird der Prozessor normalerweise eingesetzt?",
     options: ["Auf dem Mainboard", "Im Netzteil", "Auf der SSD"],
     answer: 0,
+    explanation: "Der Prozessor wird in den passenden Sockel auf dem Mainboard eingesetzt.",
   },
   {
+    id: "cpu-acronym",
     question: "Was bedeutet die Abkürzung CPU?",
     options: [
       "Central Processing Unit",
@@ -123,8 +140,10 @@ export const questions = [
       "Central Picture Unit",
     ],
     answer: 0,
+    explanation: "CPU steht für Central Processing Unit, also die zentrale Verarbeitungseinheit.",
   },
   {
+    id: "ram-acronym",
     question: "Was bedeutet die Abkürzung RAM?",
     options: [
       "Random Access Memory",
@@ -132,8 +151,10 @@ export const questions = [
       "Render And Monitor",
     ],
     answer: 0,
+    explanation: "RAM steht für Random Access Memory und bezeichnet den schnellen Arbeitsspeicher.",
   },
   {
+    id: "power-watt",
     question: "Was sollte ein Netzteil mindestens passend liefern?",
     options: [
       "Genug Watt für alle Bauteile",
@@ -141,13 +162,17 @@ export const questions = [
       "Nur Energie für die SSD",
     ],
     answer: 0,
+    explanation: "Das Netzteil muss die Leistungsaufnahme aller Komponenten zuverlässig abdecken.",
   },
   {
+    id: "gaming-gpu",
     question: "Welche Komponente ist besonders wichtig für flüssiges Gaming?",
     options: ["Die Grafikkarte", "Das Gehäuse", "Das Netzteilkabel"],
     answer: 0,
+    explanation: "Die Grafikkarte berechnet viele der Bilder, die ein Spiel pro Sekunde darstellt.",
   },
   {
+    id: "board-connector",
     question: "Was ist ein Anschluss auf dem Mainboard?",
     options: [
       "Eine Stelle zum Verbinden eines Bauteils",
@@ -155,8 +180,10 @@ export const questions = [
       "Ein Lüftergeräusch",
     ],
     answer: 0,
+    explanation: "Über Anschlüsse und Steckplätze werden Bauteile oder Kabel mit dem Mainboard verbunden.",
   },
   {
+    id: "power-reserve",
     question: "Warum sollte ein Netzteil Leistungsreserve haben?",
     options: [
       "Damit Lastspitzen und spätere Upgrades möglich sind",
@@ -165,14 +192,18 @@ export const questions = [
     ],
     answer: 0,
     level: "Fortgeschritten",
+    explanation: "Eine Reserve hilft, kurzfristige Lastspitzen abzufangen und lässt Spielraum für spätere Upgrades.",
   },
   {
+    id: "cpu-socket",
     question: "Was muss beim CPU-Kauf zum Mainboard passen?",
     options: ["Der CPU-Sockel", "Die SSD-Größe", "Die Gehäusefarbe"],
     answer: 0,
     level: "Fortgeschritten",
+    explanation: "Der Sockel muss mechanisch und elektrisch zur CPU passen; außerdem muss das Mainboard sie unterstützen.",
   },
   {
+    id: "ram-generation",
     question: "Welche Aussage zu DDR4 und DDR5 stimmt?",
     options: [
       "Ein Mainboard unterstützt normalerweise nur eine Generation",
@@ -181,8 +212,10 @@ export const questions = [
     ],
     answer: 0,
     level: "Fortgeschritten",
+    explanation: "DDR4 und DDR5 sind unterschiedlich aufgebaut und nicht miteinander kompatibel.",
   },
   {
+    id: "gpu-power",
     question:
       "Was muss eine leistungsstarke Grafikkarte zusätzlich zum PCIe-Slot haben?",
     options: [
@@ -192,6 +225,29 @@ export const questions = [
     ],
     answer: 0,
     level: "Fortgeschritten",
+    explanation: "Starke Grafikkarten benötigen oft zusätzliche Stromkabel direkt vom Netzteil.",
+  },
+  {
+    id: "cooler-purpose",
+    question: "Warum braucht ein Prozessor einen Kühler?",
+    options: [
+      "Damit seine Wärme abgeführt wird",
+      "Damit er mehr Speicherplatz bekommt",
+      "Damit das Mainboard Strom erzeugt",
+    ],
+    answer: 0,
+    explanation: "Beim Rechnen entsteht Wärme. Ein Kühler führt sie ab, damit die CPU nicht überhitzt.",
+  },
+  {
+    id: "case-airflow",
+    question: "Wie sollte die Luft in einem typischen PC-Gehäuse strömen?",
+    options: [
+      "Kühle Luft vorne hinein, warme Luft hinten oder oben hinaus",
+      "Alle Lüfter blasen Luft nur nach innen",
+      "Die Luft soll im Gehäuse stehen bleiben",
+    ],
+    answer: 0,
+    explanation: "Ein gerichteter Luftstrom bringt kühle Luft zu den Bauteilen und transportiert warme Luft wieder hinaus.",
   },
 ];
 

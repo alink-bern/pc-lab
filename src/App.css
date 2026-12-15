@@ -1207,6 +1207,96 @@ h2 em {
 .quiz-result .next-button span {
   margin-left: 12px;
 }
+.quiz-mistakes {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.quiz-mistakes h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.quiz-mistakes ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quiz-mistake {
+  padding: 15px;
+  border-left: 3px solid var(--pink);
+  background: #fff5f5;
+}
+.quiz-mistake > strong,
+.quiz-mistake p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.quiz-mistake > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.quiz-mistake p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.quiz-mistake .mistake-answer {
+  color: #a63b50;
+  font-weight: 800;
+}
+.quiz-mistake .correct-answer {
+  color: #477a58;
+  font-weight: 800;
+}
+.no-mistakes {
+  color: #477a58;
+  font-size: 12px;
+}
+.quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.quiz-result-actions .next-button {
+  margin-top: 0;
+}
+.quiz-result-actions .text-button {
+  padding: 13px 0;
+}
+.quiz-difficulty-picker {
+  display: grid;
+  gap: 10px;
+  margin: -16px 0 22px;
+}
+.quiz-difficulty-picker > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+.quiz-difficulty-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.quiz-difficulty-button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.quiz-difficulty-button:hover,
+.quiz-difficulty-button.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, white);
+  color: var(--primary);
+}
+
 .exercise-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1487,6 +1577,29 @@ h2 em {
 .answers button.wrong {
   border-color: #bd6b6b;
   background: #fff5f5;
+}
+.answer-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, white);
+}
+.answer-feedback.correct {
+  border-left-color: #77a88a;
+  background: #f2f8f4;
+}
+.answer-feedback.incorrect {
+  border-left-color: var(--pink);
+  background: #fff5f7;
+}
+.answer-feedback strong {
+  font-size: 13px;
+}
+.answer-feedback p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 .next-button {
   margin-top: 22px;

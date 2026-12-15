@@ -39,6 +39,19 @@ export function QuizCard({
         ))}
       </div>
       {answered !== null && (
+        <div
+          className={`answer-feedback ${answered === question.answer ? "correct" : "incorrect"}`}
+          role="status"
+        >
+          <strong>
+            {answered === question.answer
+              ? "Richtig!"
+              : `Die richtige Antwort ist: ${question.options[question.answer]}`}
+          </strong>
+          <p>{question.explanation}</p>
+        </div>
+      )}
+      {answered !== null && (
         <button className="next-button" onClick={onNext}>
           {index === total - 1 ? "Auswertung anzeigen" : "Nächste Frage"} →
         </button>
